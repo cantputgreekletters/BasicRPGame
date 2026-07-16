@@ -21,6 +21,12 @@ typedef enum
 
 BATTLE_BUTTON selected_battle_button = BB_FIGHT;
 
+static char * (BUTTON_TEXT[BATTLE_BUTTON_LENGTH]) =
+{
+    "Fight",
+    "Run"
+};
+
 BATTLE_STATS current_enemy;
 bool is_player_turn = false;
 
@@ -69,12 +75,11 @@ void InitCombat()
 
 void UpdatePlayerFMenu()
 {
-    if(IsKeyPressed(KEY_LEFT))
+    if(IsKeyPressed(KEY_LEFT) || IsKeyPressed(KEY_A))
     {
         selected_battle_button -- ;
         selected_battle_button %= BATTLE_BUTTON_LENGTH;
-    }
-    if(IsKeyPressed(KEY_RIGHT))
+    } else if(IsKeyPressed(KEY_RIGHT) || IsKeyPressed(KEY_D))
     {
         selected_battle_button ++ ;
         selected_battle_button %= BATTLE_BUTTON_LENGTH;
@@ -128,45 +133,32 @@ void DrawMenu()
     const Color selected_outline_clr = BLUE;
 
     //TODO center texts
-    DrawText(
-        "Fight", 
-        init_pos_x,
-        init_pos_y,
-        button_height, 
-        WHITE
-    );
 
-    DrawText(
-        "Run", 
-        init_pos_x + button_width,
-        init_pos_y,
-        button_height,
-        WHITE
-    );
+    for (int i = 0; i < BATTLE_BUTTON_LENGTH; i++)
+    {
+        DrawText(
+            BUTTON_TEXT[i],
+            init_pos_x + i * button_width,
+            init_pos_y,
+            button_height,
+            WHITE
+        );
 
-    //Fight Button Outline
-    DrawRectangleLines(
-        init_pos_x, 
-        init_pos_y, 
-        button_width, 
-        20, 
-        selected_battle_button == BB_FIGHT ? selected_outline_clr : default_outline_clr
-    );
-
-    //Run Button Outline
-    DrawRectangleLines(
-        init_pos_x + button_width, 
-        init_pos_y, 
-        button_width, 
-        20, 
-        selected_battle_button == BB_RUN ? selected_outline_clr : default_outline_clr
-    );
+        DrawRectangleLines(
+            init_pos_x + i * button_width,
+            init_pos_y,
+            button_width,
+            button_height,
+            selected_battle_button == i ? selected_outline_clr : default_outline_clr
+        );
+    }
 }
 
 void DrawFight()
 {
-    //DrawPlayer
-    //DrawSlime
+    //Draw Background
+    //Draw Player
+    //Draw Slime
 
     //Draw UI
     const char * plr_hlth_txt = TextFormat("Player health = %i", Ow_Player.b_stats.health);

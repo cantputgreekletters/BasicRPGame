@@ -15,16 +15,16 @@ typedef struct player
 } OW_PLAYER_DATA;
 
 OW_PLAYER_DATA Ow_Player = {
-    {0.f, 0.f},
-    50.f,
-    0.f,
-    0.f,
-    //Battle Stats
+    .position = {0.f, 0.f},
+    .speed = 50.f,
+    .tilePosX = 0.f,
+    .tilePosY = 0.f,
+    .b_stats =
     {
-        5, //resistance
-        60, //health
-        60, //max health
-        15 // damage
+        .resistance = 5, 
+        .health = 60, 
+        .max_health = 60,
+        .damage = 15 
     }
 };
 
