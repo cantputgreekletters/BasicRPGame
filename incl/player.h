@@ -11,10 +11,7 @@ typedef struct player
     float speed;
     int tilePosX;
     int tilePosY;
-    int health;
-    int max_health;
-    int resistance;
-    int damage;
+    BATTLE_STATS b_stats;
 } OW_PLAYER_DATA;
 
 OW_PLAYER_DATA Ow_Player = {
@@ -22,10 +19,13 @@ OW_PLAYER_DATA Ow_Player = {
     50.f,
     0.f,
     0.f,
-    60, //health
-    60, //max health
-    5, //resistance
-    15 // damage
+    //Battle Stats
+    {
+        5, //resistance
+        60, //health
+        60, //max health
+        15 // damage
+    }
 };
 
 bool Is_Player_On_Grass()
@@ -87,22 +87,17 @@ void DrawPlayer()
 
 void AddToPlayerHealth(int amount)
 {
-    Ow_Player.health += amount;
+    Ow_Player.b_stats.health += amount;
 
-    if(Ow_Player.health <= 0)
+    if(Ow_Player.b_stats.health <= 0)
     {
         GFLAGS[GFLAG_GAME_OVER] = true;
     }
 
-    if(Ow_Player.health > Ow_Player.max_health)
+    if(Ow_Player.b_stats.health > Ow_Player.b_stats.max_health)
     {
-        Ow_Player.health = Ow_Player.max_health;
+        Ow_Player.b_stats.health = Ow_Player.b_stats.max_health;
     }
-}
-
-void PlayerRecieveDamage(int amount)
-{
-    AddToPlayerHealth(- (amount - Ow_Player.resistance));
 }
 
 #endif // __PLAYER_H__

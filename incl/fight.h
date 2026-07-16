@@ -6,24 +6,27 @@
 #include "flags.h"
 
 
-typedef struct 
-{
-    int resistance;
-    int health;
-    int damage;
-} FOE_STATS;
-
 typedef enum
 {
     ENM_SLIME
 } ENEMY_IDS;
 
-FOE_STATS current_enemy;
+typedef enum
+{
+    BB_FIGHT,
+    BB_RUN,
+
+    BATTLE_BUTTON_LENGTH
+} BATTLE_BUTTON;
+
+BATTLE_BUTTON selected_battle_button = BB_FIGHT;
+
+BATTLE_STATS current_enemy;
 bool is_player_turn = false;
 
-FOE_STATS GetEnemyStats(ENEMY_IDS enemy_id)
+BATTLE_STATS GetEnemyStats(ENEMY_IDS enemy_id)
 {
-    FOE_STATS stats;
+    BATTLE_STATS stats;
 
     switch (enemy_id)
     {
@@ -35,7 +38,18 @@ FOE_STATS GetEnemyStats(ENEMY_IDS enemy_id)
             break;
     }
 
+    stats.max_health = stats.health;
     return stats;
+}
+
+/*
+Always positive
+*/
+int CalcDamage(BATTLE_STATS Reciever, BATTLE_STATS Dealer)
+{
+    int amount = Dealer.damage - Reciever.resistance;
+    if(amount < 0) amount = 1;
+    return amount;
 }
 
 void AddToFoeHealth(int amount)
@@ -46,24 +60,47 @@ void AddToFoeHealth(int amount)
         GFLAGS[GFLAG_END_FIGHT] = true;
     }
 }
-
-void FoeTakeDamage(int amount)
-{
-    AddToFoeHealth(current_enemy.resistance - amount);
-}
-
 void InitCombat()
 {
     current_enemy = GetEnemyStats(ENM_SLIME);
     is_player_turn = true;
+    selected_battle_button = BB_FIGHT;
 }
 
 void UpdatePlayerFMenu()
 {
+    if(IsKeyPressed(KEY_LEFT))
+    {
+        selected_battle_button -- ;
+        selected_battle_button %= BATTLE_BUTTON_LENGTH;
+    }
+    if(IsKeyPressed(KEY_RIGHT))
+    {
+        selected_battle_button ++ ;
+        selected_battle_button %= BATTLE_BUTTON_LENGTH;
+    }
     if(IsKeyPressed(KEY_ENTER))
     {
-        FoeTakeDamage(Ow_Player.damage);
-        is_player_turn = false;
+        switch (selected_battle_button)
+        {
+            default:
+            case BB_FIGHT:
+                int damage = CalcDamage(current_enemy, Ow_Player.b_stats);
+                AddToFoeHealth(- damage);
+                is_player_turn = false;
+                break;
+
+            case BB_RUN:
+                if(GetRandomValue(0,1) == 0)
+                {
+                    GFLAGS[GFLAG_END_FIGHT] = true;
+                } else 
+                {
+                    is_player_turn = false;
+                }
+                break;
+        }
+        
     }
 }
 
@@ -75,17 +112,55 @@ void UpdateFight()
     }else
     {
         //TODO add a delay
-        PlayerRecieveDamage(current_enemy.damage);
+        AddToPlayerHealth(- CalcDamage(Ow_Player.b_stats, current_enemy));
         is_player_turn = true;
     }
 }
 
 void DrawMenu()
 {
-    DrawText("Attack", 100, 300, 20, WHITE);
-    int txt_width = MeasureText("Attack", 20);
+    const int init_pos_x = 100;
+    const int init_pos_y = 300;
+    const int button_width = 100;
+    const int button_height = 20;
 
-    DrawRectangleLines(100, 300, txt_width, 20, ORANGE);
+    const Color default_outline_clr = ORANGE;
+    const Color selected_outline_clr = BLUE;
+
+    //TODO center texts
+    DrawText(
+        "Fight", 
+        init_pos_x,
+        init_pos_y,
+        button_height, 
+        WHITE
+    );
+
+    DrawText(
+        "Run", 
+        init_pos_x + button_width,
+        init_pos_y,
+        button_height,
+        WHITE
+    );
+
+    //Fight Button Outline
+    DrawRectangleLines(
+        init_pos_x, 
+        init_pos_y, 
+        button_width, 
+        20, 
+        selected_battle_button == BB_FIGHT ? selected_outline_clr : default_outline_clr
+    );
+
+    //Run Button Outline
+    DrawRectangleLines(
+        init_pos_x + button_width, 
+        init_pos_y, 
+        button_width, 
+        20, 
+        selected_battle_button == BB_RUN ? selected_outline_clr : default_outline_clr
+    );
 }
 
 void DrawFight()
@@ -94,7 +169,7 @@ void DrawFight()
     //DrawSlime
 
     //Draw UI
-    const char * plr_hlth_txt = TextFormat("Player health = %i", Ow_Player.health);
+    const char * plr_hlth_txt = TextFormat("Player health = %i", Ow_Player.b_stats.health);
     const char * enm_hlth_txt = TextFormat("Foe health = %i", current_enemy.health);
     DrawText(plr_hlth_txt, 300, 100, 16, WHITE);
     DrawText(enm_hlth_txt, 300, GetScreenHeight() - 100, 16, WHITE);

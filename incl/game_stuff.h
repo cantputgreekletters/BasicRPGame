@@ -7,6 +7,15 @@
 
 int TILE_SIZE = 20;
 
+typedef struct
+{
+    int resistance;
+    int health;
+    int max_health;
+    int damage;
+} BATTLE_STATS;
+
+
 typedef enum
 {
     TILE_DIRT,
