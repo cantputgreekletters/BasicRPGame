@@ -39,11 +39,15 @@ typedef enum
     TILE_DATA_LENGTH //only for coding stuff
 }TILE_DATA;
 
+/*
 const Color TILE_COLORS[TILE_DATA_LENGTH] = {
     BROWN,
     GREEN,
     GRAY
 };
+*/
+
+Texture2D TILE_TEXTURE[TILE_DATA_LENGTH];
 
 TILE_DATA GAME_MAP[MAP_TILE_SIZE][MAP_TILE_SIZE];
 
@@ -53,6 +57,13 @@ typedef enum {
 }GAME_STATE;
 
 GAME_STATE CurrentGameState;
+
+void LoadTextures()
+{
+    TILE_TEXTURE[TILE_DIRT] = LoadTexture("Textures/Tiles/Dirt.png");
+    TILE_TEXTURE[TILE_GRASS] = LoadTexture("Textures/Tiles/Grass.png");
+    TILE_TEXTURE[TILE_ROCK] = LoadTexture("Textures/Tiles/Rock.png");
+}
 
 void INIT_GAME_MAP()
 {
@@ -73,12 +84,20 @@ void DrawMap(TILE_DATA Map[MAP_TILE_SIZE][MAP_TILE_SIZE], int size)
     {
         for(int col = 0; col < size; col ++)
         {
+            /*
             DrawRectangle(
                 col * TILE_SIZE,
                 row * TILE_SIZE,
                 TILE_SIZE,
                 TILE_SIZE,
                 TILE_COLORS[Map[row][col]]
+            );
+            */
+            DrawTexture(
+                TILE_TEXTURE[Map[row][col]],
+                col * TILE_SIZE,
+                row * TILE_SIZE,
+                WHITE
             );
         }
 

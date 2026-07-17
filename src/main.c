@@ -8,7 +8,8 @@ int main(int argc, char * argv[])
     EnableDebugMode();
     #endif // DEBUG_MODE_
 
-    InitWindow(800, 600, "RPG");    
+    InitWindow(800, 600, "RPG");
+    LoadTextures();
     INIT_GAME_MAP();
     SetTargetFPS(60);
     while (!WindowShouldClose())
