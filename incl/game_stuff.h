@@ -47,6 +47,7 @@ const Color TILE_COLORS[TILE_DATA_LENGTH] = {
 };
 */
 
+Texture2D PLAYER_TEXTURE;
 Texture2D TILE_TEXTURE[TILE_DATA_LENGTH];
 
 TILE_DATA GAME_MAP[MAP_TILE_SIZE][MAP_TILE_SIZE];
@@ -60,6 +61,7 @@ GAME_STATE CurrentGameState;
 
 void LoadTextures()
 {
+    PLAYER_TEXTURE = LoadTexture("Textures/Player/Player.png");
     TILE_TEXTURE[TILE_DIRT] = LoadTexture("Textures/Tiles/Dirt.png");
     TILE_TEXTURE[TILE_GRASS] = LoadTexture("Textures/Tiles/Grass.png");
     TILE_TEXTURE[TILE_ROCK] = LoadTexture("Textures/Tiles/Rock.png");

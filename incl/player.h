@@ -95,8 +95,12 @@ void DrawPlayer()
     int posX = (int) Ow_Player.position.x;
     int posY = (int) Ow_Player.position.y;
 
-    DrawRectangle(posX, posY, 10, 20, WHITE);
-    DrawRectangleLines(posX, posY, 10, 20, ORANGE);
+    DrawTexture(
+        PLAYER_TEXTURE,
+        posX,
+        posY,
+        WHITE
+    );
 }
 
 void AddToPlayerHealth(int amount)
