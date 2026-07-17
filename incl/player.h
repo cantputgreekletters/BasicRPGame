@@ -60,9 +60,14 @@ void MoveOWPlayer(float dt)
         direction.x = 1.f;
     }
     if(direction.x == 0.f && direction.y == 0.f) return;
-    Ow_Player.position.x += direction.x * Ow_Player.speed * dt;
-    Ow_Player.position.y += direction.y * Ow_Player.speed * dt;
-    MapCoords mp_coords = VecToMapCoords(Ow_Player.position);
+    Vector2 new_pos = {
+        .x = Ow_Player.position.x + direction.x * Ow_Player.speed * dt,
+        .y = Ow_Player.position.y + direction.y * Ow_Player.speed * dt
+    };
+    MapCoords mp_coords = VecToMapCoords(new_pos);
+
+    if(GAME_MAP[mp_coords.y][mp_coords.x] == TILE_ROCK) return;
+    Ow_Player.position = new_pos;
     
     if(AreMapCoordsNotValid(mp_coords))
     {

@@ -34,13 +34,15 @@ typedef enum
 {
     TILE_DIRT,
     TILE_GRASS,
+    TILE_ROCK,
 
     TILE_DATA_LENGTH //only for coding stuff
 }TILE_DATA;
 
 const Color TILE_COLORS[TILE_DATA_LENGTH] = {
     BROWN,
-    GREEN
+    GREEN,
+    GRAY
 };
 
 TILE_DATA GAME_MAP[MAP_TILE_SIZE][MAP_TILE_SIZE];
@@ -61,6 +63,8 @@ void INIT_GAME_MAP()
             GAME_MAP[i][j] = TILE_GRASS;
         }
     }
+
+    GAME_MAP[10][10] = TILE_ROCK;
 }
 
 void DrawMap(TILE_DATA Map[MAP_TILE_SIZE][MAP_TILE_SIZE], int size)
