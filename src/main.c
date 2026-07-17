@@ -1,6 +1,6 @@
 #include <raylib.h>
 #include "gaming.h"
-
+#include "debug.h"
 
 int main(int argc, char * argv[])
 {

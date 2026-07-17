@@ -9,16 +9,18 @@ typedef struct player
 {
     Vector2 position;
     float speed;
-    int tilePosX;
-    int tilePosY;
+    MapCoords TilePos;
     BATTLE_STATS b_stats;
 } OW_PLAYER_DATA;
 
 OW_PLAYER_DATA Ow_Player = {
     .position = {0.f, 0.f},
     .speed = 50.f,
-    .tilePosX = 0.f,
-    .tilePosY = 0.f,
+    .TilePos =
+    {
+        .x = 0,
+        .y = 0
+    },
     .b_stats =
     {
         .resistance = 5, 
@@ -30,8 +32,8 @@ OW_PLAYER_DATA Ow_Player = {
 
 bool Is_Player_On_Grass()
 {
-    const int x = Ow_Player.tilePosX;
-    const int y = Ow_Player.tilePosY;
+    const int x = Ow_Player.TilePos.x;
+    const int y = Ow_Player.TilePos.y;
     //out of bounds
     if(x < 0 || x >= MAP_TILE_SIZE) return false;
     if(y < 0 || y >= MAP_TILE_SIZE) return false;
@@ -60,10 +62,17 @@ void MoveOWPlayer(float dt)
     if(direction.x == 0.f && direction.y == 0.f) return;
     Ow_Player.position.x += direction.x * Ow_Player.speed * dt;
     Ow_Player.position.y += direction.y * Ow_Player.speed * dt;
-
-    Ow_Player.tilePosX = (int)Ow_Player.position.x / TILE_SIZE;
-    Ow_Player.tilePosY = (int)Ow_Player.position.y / TILE_SIZE;
-
+    MapCoords mp_coords = VecToMapCoords(Ow_Player.position);
+    
+    if(AreMapCoordsNotValid(mp_coords))
+    {
+        Ow_Player.TilePos.x = 0;
+        Ow_Player.TilePos.y = 0;
+    } else
+    {
+        Ow_Player.TilePos = mp_coords;
+    }
+    
     if(Is_Player_On_Grass())
     {
         GFLAGS[GFLAG_ENEMY_SPAWN] = true;

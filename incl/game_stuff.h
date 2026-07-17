@@ -15,6 +15,20 @@ typedef struct
     int damage;
 } BATTLE_STATS;
 
+typedef struct 
+{
+    int x;
+    int y;
+} MapCoords;
+
+#define INVALID_MAP_COORDS (MapCoords){ .x = -1, .y = -1 }
+
+static inline bool AreMapCoordsNotValid(MapCoords coord) 
+{
+    return (coord.x == -1 || coord.y == -1);
+}
+
+
 
 typedef enum
 {
@@ -67,7 +81,16 @@ void DrawMap(TILE_DATA Map[MAP_TILE_SIZE][MAP_TILE_SIZE], int size)
     }
 }
 
+MapCoords VecToMapCoords(Vector2 vec)
+{
+    MapCoords coords;
+    coords.x = (int)vec.x / TILE_SIZE;
+    coords.y = (int)vec.y / TILE_SIZE;
 
+    if(coords.x < 0 || coords.y < 0) coords = INVALID_MAP_COORDS;
+    
+    return coords;
+}
 
 
 #endif // __GAME_STUFF_H__

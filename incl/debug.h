@@ -34,8 +34,8 @@ void DrawPlayerPos()
 {
     DBG_RTRN
     const int text_height = 16;
-    const int posX = Ow_Player.tilePosX;
-    const int posY = Ow_Player.tilePosY;
+    const int posX = Ow_Player.TilePos.x;
+    const int posY = Ow_Player.TilePos.y;
     const char * txt1 = TextFormat("(%02f, %02f)", Ow_Player.position.x, Ow_Player.position.y);
     const char * txt2 = TextFormat("(%i, %i)", posX, posY);
     
