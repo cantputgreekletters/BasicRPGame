@@ -113,6 +113,7 @@ MapCoords VecToMapCoords(Vector2 vec)
     coords.y = (int)vec.y / TILE_SIZE;
 
     if(coords.x < 0 || coords.y < 0) coords = INVALID_MAP_COORDS;
+    if(coords.x >= MAP_TILE_SIZE || coords.y >= MAP_TILE_SIZE) coords = INVALID_MAP_COORDS;
     
     return coords;
 }

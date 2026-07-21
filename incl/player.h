@@ -67,15 +67,15 @@ void MoveOWPlayer(float dt)
     MapCoords mp_coords = VecToMapCoords(new_pos);
 
     if(GAME_MAP[mp_coords.y][mp_coords.x] == TILE_ROCK) return;
-    Ow_Player.position = new_pos;
     
     if(AreMapCoordsNotValid(mp_coords))
     {
-        Ow_Player.TilePos.x = 0;
-        Ow_Player.TilePos.y = 0;
+        //Ow_Player.TilePos.x = 0;
+        //Ow_Player.TilePos.y = 0;
     } else
     {
         Ow_Player.TilePos = mp_coords;
+        Ow_Player.position = new_pos;
     }
     
     if(Is_Player_On_Grass())
@@ -92,8 +92,8 @@ void UpdatePlayer(float dt)
 
 void DrawPlayer()
 {
-    int posX = (int) Ow_Player.position.x;
-    int posY = (int) Ow_Player.position.y;
+    int posX = (int) Ow_Player.position.x - TILE_SIZE / 2;
+    int posY = (int) Ow_Player.position.y - 2 * TILE_SIZE;
 
     DrawTexture(
         PLAYER_TEXTURE,
