@@ -118,5 +118,13 @@ MapCoords VecToMapCoords(Vector2 vec)
     return coords;
 }
 
+void LoadMap(char * file_path)
+{
+    char * file_contents = LoadFileText(
+        file_path
+    );
+    
+    
+}
 
 #endif // __GAME_STUFF_H__
