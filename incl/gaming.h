@@ -35,7 +35,7 @@ void Draw()
     {
         default:
         case GS_OVERWORLD:
-        DrawMap(GAME_MAP, MAP_TILE_SIZE);
+        DrawMap(GAME_MAP, MAP_TILE_LENGTH);
         DrawPlayer();
         break;
     

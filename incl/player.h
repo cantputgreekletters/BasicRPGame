@@ -35,8 +35,8 @@ bool Is_Player_On_Grass()
     const int x = Ow_Player.TilePos.x;
     const int y = Ow_Player.TilePos.y;
     //out of bounds
-    if(x < 0 || x >= MAP_TILE_SIZE) return false;
-    if(y < 0 || y >= MAP_TILE_SIZE) return false;
+    if(x < 0 || x >= MAP_TILE_LENGTH) return false;
+    if(y < 0 || y >= MAP_TILE_LENGTH) return false;
     return GAME_MAP[y][x] == TILE_GRASS;
 }
 

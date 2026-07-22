@@ -41,13 +41,13 @@ void SaveMap()
     );
 
     //Making rest of file
-    for (unsigned int row = 0; row < MAP_TILE_SIZE; row++)
+    for (unsigned int row = 0; row < MAP_TILE_LENGTH; row++)
     {
         char row_contents[1024] = {0};
         int row_pos = 0;
-        for (unsigned int col = 0; col < MAP_TILE_SIZE; col++)
+        for (unsigned int col = 0; col < MAP_TILE_LENGTH; col++)
         {
-            if(col < MAP_TILE_SIZE - 1)
+            if(col < MAP_TILE_LENGTH - 1)
             {
                 TextAppend(row_contents, TextFormat("%d, ", GAME_MAP[row][col]), &row_pos);
             } else 
@@ -99,8 +99,8 @@ void MoveCameraMod(float dt)
 
     const float min_x = 0.f;
     const float min_y = 0.f;
-    const float max_x = MAP_TILE_SIZE * TILE_SIZE;
-    const float max_y = MAP_TILE_SIZE * TILE_SIZE;
+    const float max_x = MAP_TILE_LENGTH * TILE_SIZE;
+    const float max_y = MAP_TILE_LENGTH * TILE_SIZE;
 
     if(screen_pos.x < min_x) screen_pos.x = min_x;
     if(screen_pos.y < min_y) screen_pos.y = min_y;
@@ -144,7 +144,7 @@ void Update(float dt)
 void Draw()
 {
     //Draw Map
-    DrawMap(GAME_MAP, MAP_TILE_SIZE);
+    DrawMap(GAME_MAP, MAP_TILE_LENGTH);
     //Draw Ui
 
     DrawText(

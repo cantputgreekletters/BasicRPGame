@@ -42,8 +42,8 @@ void DrawPlayerPos()
     DrawText(txt1, 150, 0, text_height, WHITE);
     DrawText(txt2, 150, text_height, text_height, WHITE);
     TILE_DATA current_tile = TILE_DATA_LENGTH;
-    if(posX < 0 || posX >= MAP_TILE_SIZE) return;
-    if(posY < 0 || posY >= MAP_TILE_SIZE) return;
+    if(posX < 0 || posX >= MAP_TILE_LENGTH) return;
+    if(posY < 0 || posY >= MAP_TILE_LENGTH) return;
     current_tile = GAME_MAP[posY][posX];
     const char * txt3 = TextFormat("Current Tile = %i", current_tile);
     DrawText(txt3, 150, 2 * text_height, text_height, WHITE);

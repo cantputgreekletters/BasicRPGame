@@ -3,7 +3,7 @@
 
 #include <raylib.h>
 
-#define MAP_TILE_SIZE 60
+#define MAP_TILE_LENGTH 60
 
 int TILE_SIZE = 20;
 
@@ -55,7 +55,7 @@ const Color TILE_COLORS[TILE_DATA_LENGTH] = {
 Texture2D PLAYER_TEXTURE;
 Texture2D TILE_TEXTURE[TILE_DATA_LENGTH];
 
-TILE_DATA GAME_MAP[MAP_TILE_SIZE][MAP_TILE_SIZE];
+TILE_DATA GAME_MAP[MAP_TILE_LENGTH][MAP_TILE_LENGTH];
 
 typedef enum {
     GS_OVERWORLD,
@@ -83,7 +83,7 @@ void INIT_GAME_MAP()
     }
 
     GAME_MAP[10][10] = TILE_ROCK;
-    GAME_MAP[59][50] = TILE_ROCK;
+    GAME_MAP[59][59] = TILE_ROCK;
 }
 
 Vector2 LocalToDrawCoords(const Vector2 target)
@@ -103,7 +103,7 @@ Vector2 DrawCoordsToLocal(const Vector2 target)
 }
 
 
-void DrawMap(TILE_DATA Map[MAP_TILE_SIZE][MAP_TILE_SIZE], int size)
+void DrawMap(TILE_DATA Map[MAP_TILE_LENGTH][MAP_TILE_LENGTH], int size)
 {
     for (int row = 0; row < size; row++)
     {
@@ -140,7 +140,7 @@ MapCoords VecToMapCoords(Vector2 vec)
     coords.y = (int)vec.y / TILE_SIZE;
 
     if(coords.x < 0 || coords.y < 0) coords = INVALID_MAP_COORDS;
-    if(coords.x >= MAP_TILE_SIZE || coords.y >= MAP_TILE_SIZE) coords = INVALID_MAP_COORDS;
+    if(coords.x >= MAP_TILE_LENGTH || coords.y >= MAP_TILE_LENGTH) coords = INVALID_MAP_COORDS;
     
     return coords;
 }
@@ -151,8 +151,8 @@ void MoveCamera(const Vector2 player_pos)
     const int c_y = GetScreenHeight() / 2 / TILE_SIZE;
     const float min_x = TILE_SIZE * c_x - GetScreenWidth() / 2;
     const float min_y = TILE_SIZE * c_y - GetScreenHeight() / 2;
-    const float max_x = TILE_SIZE * (MAP_TILE_SIZE - c_x) - GetScreenWidth() / 2;
-    const float max_y = TILE_SIZE * (MAP_TILE_SIZE - c_y) - GetScreenHeight() / 2;
+    const float max_x = TILE_SIZE * (MAP_TILE_LENGTH - c_x) - GetScreenWidth() / 2;
+    const float max_y = TILE_SIZE * (MAP_TILE_LENGTH - c_y) - GetScreenHeight() / 2;
     CameraPos = player_pos;
     CameraPos.x -= GetScreenWidth() / 2;
     CameraPos.y -= GetScreenHeight() / 2;
