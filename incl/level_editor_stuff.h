@@ -18,6 +18,9 @@ Num2 = EnemyPoolId
 Num3 = MapId
 Then its all Tile Ids seperated by commas
 */
+
+Vector2 screen_pos;
+
 void SaveMap()
 {
     //TODO add save function
@@ -70,9 +73,47 @@ void SaveMap()
     );
 }
 
+void MoveCameraMod(float dt)
+{
+    Vector2 direction = {0.f, 0.f};
+    if(IsKeyDown(KEY_A))
+    {
+        direction.x = -1.f;
+    } else if(IsKeyDown(KEY_D))
+    {
+        direction.x = 1.f;
+    }
+    if(IsKeyDown(KEY_W))
+    {
+        direction.y = -1.f;
+    } else if(IsKeyDown(KEY_S))
+    {
+        direction.y = 1.f;
+    }
+    if(direction.x == 0.f && direction.y == 0.f) return;
+
+    const float moving_speed = 500.f;
+
+    screen_pos.x += direction.x * moving_speed * dt;
+    screen_pos.y += direction.y * moving_speed * dt;
+
+    const float min_x = 0.f;
+    const float min_y = 0.f;
+    const float max_x = MAP_TILE_SIZE * TILE_SIZE;
+    const float max_y = MAP_TILE_SIZE * TILE_SIZE;
+
+    if(screen_pos.x < min_x) screen_pos.x = min_x;
+    if(screen_pos.y < min_y) screen_pos.y = min_y;
+
+    if(screen_pos.x > max_x) screen_pos.x = max_x;
+    if(screen_pos.y > max_y) screen_pos.y = max_y;
+
+    MoveCamera(screen_pos);
+}
 
 void Update(float dt)
 {
+    MoveCameraMod(dt);
     if(IsKeyPressed(KEY_LEFT))
     {
         selected_tile --;
@@ -83,10 +124,10 @@ void Update(float dt)
         selected_tile ++;
         selected_tile %= TILE_DATA_LENGTH;
     }
-    if(IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+    if(IsMouseButtonDown(MOUSE_BUTTON_LEFT))
     {
         const Vector2 mouse_pos = GetMousePosition();
-        const MapCoords coords = VecToMapCoords(mouse_pos);
+        const MapCoords coords = VecToMapCoords(DrawCoordsToLocal(mouse_pos));
         if(AreMapCoordsNotValid(coords))
         {
             return;
@@ -112,6 +153,12 @@ void Draw()
         20,
         WHITE
     );
+
+    #if !defined(DEBUG_MODE_)
+    return;
+    #endif // DEBUG_MODE_
+    
+    DrawCircleV(LocalToDrawCoords(screen_pos), 5, RED);
 }
 
 #endif // __LEVEL_EDITOR_H__

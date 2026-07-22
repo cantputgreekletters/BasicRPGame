@@ -44,6 +44,8 @@ void MoveOWPlayer(float dt)
 {
     Vector2 direction = {0.f, 0.f};
 
+    int moving_speed = Ow_Player.speed;
+    if(IsKeyDown(KEY_LEFT_SHIFT)) moving_speed *= 2;
     if(IsKeyDown(KEY_W))
     {
         direction.y = -1.f;
@@ -61,8 +63,8 @@ void MoveOWPlayer(float dt)
     }
     if(direction.x == 0.f && direction.y == 0.f) return;
     const Vector2 new_pos = {
-        .x = Ow_Player.position.x + direction.x * Ow_Player.speed * dt,
-        .y = Ow_Player.position.y + direction.y * Ow_Player.speed * dt
+        .x = Ow_Player.position.x + direction.x * moving_speed * dt,
+        .y = Ow_Player.position.y + direction.y * moving_speed * dt
     };
     MapCoords mp_coords = VecToMapCoords(new_pos);
 

@@ -83,6 +83,7 @@ void INIT_GAME_MAP()
     }
 
     GAME_MAP[10][10] = TILE_ROCK;
+    GAME_MAP[59][50] = TILE_ROCK;
 }
 
 Vector2 LocalToDrawCoords(const Vector2 target)
@@ -90,6 +91,14 @@ Vector2 LocalToDrawCoords(const Vector2 target)
     return (Vector2){
         .x = target.x - CameraPos.x,
         .y = target.y - CameraPos.y,
+    };
+}
+
+Vector2 DrawCoordsToLocal(const Vector2 target)
+{
+    return (Vector2){
+        .x = target.x + CameraPos.x,
+        .y = target.y + CameraPos.y
     };
 }
 
