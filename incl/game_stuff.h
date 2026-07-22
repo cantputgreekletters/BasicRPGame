@@ -7,6 +7,11 @@
 
 int TILE_SIZE = 20;
 
+Vector2 CameraPos = {
+    .x = 0,
+    .y = 0
+};
+
 typedef struct
 {
     int resistance;
@@ -80,6 +85,15 @@ void INIT_GAME_MAP()
     GAME_MAP[10][10] = TILE_ROCK;
 }
 
+Vector2 LocalToDrawCoords(const Vector2 target)
+{
+    return (Vector2){
+        .x = target.x - CameraPos.x,
+        .y = target.y - CameraPos.y,
+    };
+}
+
+
 void DrawMap(TILE_DATA Map[MAP_TILE_SIZE][MAP_TILE_SIZE], int size)
 {
     for (int row = 0; row < size; row++)
@@ -95,10 +109,14 @@ void DrawMap(TILE_DATA Map[MAP_TILE_SIZE][MAP_TILE_SIZE], int size)
                 TILE_COLORS[Map[row][col]]
             );
             */
-            DrawTexture(
+            const Vector2 draw_local_pos = {
+                .x = col * TILE_SIZE,
+                .y = row * TILE_SIZE
+            };
+
+            DrawTextureV(
                 TILE_TEXTURE[Map[row][col]],
-                col * TILE_SIZE,
-                row * TILE_SIZE,
+                LocalToDrawCoords(draw_local_pos),
                 WHITE
             );
         }
@@ -118,13 +136,29 @@ MapCoords VecToMapCoords(Vector2 vec)
     return coords;
 }
 
+void MoveCamera(const Vector2 player_pos)
+{
+    const int c_x = GetScreenWidth() / 2 / TILE_SIZE;
+    const int c_y = GetScreenHeight() / 2 / TILE_SIZE;
+    const float min_x = TILE_SIZE * c_x - GetScreenWidth() / 2;
+    const float min_y = TILE_SIZE * c_y - GetScreenHeight() / 2;
+    const float max_x = TILE_SIZE * (MAP_TILE_SIZE - c_x) - GetScreenWidth() / 2;
+    const float max_y = TILE_SIZE * (MAP_TILE_SIZE - c_y) - GetScreenHeight() / 2;
+    CameraPos = player_pos;
+    CameraPos.x -= GetScreenWidth() / 2;
+    CameraPos.y -= GetScreenHeight() / 2;
+    if(CameraPos.x < min_x) CameraPos.x = min_x;
+    if(CameraPos.y < min_y) CameraPos.y = min_y;
+    if(CameraPos.x > max_x) CameraPos.x = max_x;
+    if(CameraPos.y > max_y) CameraPos.y = max_y;
+}
+
+
 void LoadMap(char * file_path)
 {
     char * file_contents = LoadFileText(
         file_path
     );
-    
-    
 }
 
 #endif // __GAME_STUFF_H__

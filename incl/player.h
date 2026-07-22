@@ -92,14 +92,14 @@ void UpdatePlayer(float dt)
 
 void DrawPlayer()
 {
-    int posX = (int) Ow_Player.position.x - TILE_SIZE / 2;
-    int posY = (int) Ow_Player.position.y - 2 * TILE_SIZE;
-
-    DrawTexture(
+    const Vector2 draw_local_pos = {
+        .x = Ow_Player.position.x - TILE_SIZE / 2,
+        .y = Ow_Player.position.y - 2 * TILE_SIZE
+    };
+    DrawTextureV(
         PLAYER_TEXTURE,
-        posX,
-        posY,
-        WHITE
+        LocalToDrawCoords(draw_local_pos),
+        WHITE  
     );
 }
 

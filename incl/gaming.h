@@ -15,6 +15,7 @@ void Update(float dt)
         default:
         case GS_OVERWORLD:
         UpdatePlayer(dt);
+        MoveCamera(Ow_Player.position);
         
         break;
 
