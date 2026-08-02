@@ -140,6 +140,16 @@ void Update(float dt)
     {
         SaveMap();
     }
+    if(IsKeyPressed(KEY_F2))
+    {
+        const Vector2 mouse_pos = GetMousePosition();
+        const MapCoords coords = VecToMapCoords(DrawCoordsToLocal(mouse_pos));
+        if(AreMapCoordsNotValid(coords))
+        {
+            return;
+        }
+        spawn_pos = coords;
+    }
 }
 
 void Draw()
@@ -151,6 +161,12 @@ void Draw()
     DrawText(
         TextFormat("Selected Tile = %d", selected_tile),
         0, 0,
+        20,
+        WHITE
+    );
+    DrawText(
+        TextFormat("Spawn position = (%d, %d)", spawn_pos.x, spawn_pos.y),
+        0, 20,
         20,
         WHITE
     );

@@ -86,6 +86,11 @@ void MoveOWPlayer(float dt)
     }
 }
 
+void TeleportPlayer(Vector2 pos)
+{
+    Ow_Player.position = pos;
+}
+
 
 void UpdatePlayer(float dt)
 {

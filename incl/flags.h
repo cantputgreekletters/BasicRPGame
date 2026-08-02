@@ -3,18 +3,8 @@
 
 #include "game_stuff.h"
 
-typedef enum
-{
-    GFLAG_ENEMY_SPAWN,
-    GFLAG_TRIGGER_FIGHT,
-    GFLAG_END_FIGHT,
-    GFLAG_GAME_OVER,
-    GFLAG_LENGTH
-} GFLAG_NAMES;
-
-bool GFLAGS[GFLAG_LENGTH];
-
 void InitCombat(); //foreward declaration
+void TeleportPlayer(Vector2 pos); // foreward declaration
 
 void UpdateFlags()
 {
@@ -33,6 +23,11 @@ void UpdateFlags()
     {
         GFLAGS[GFLAG_END_FIGHT] = false;
         CurrentGameState = GS_OVERWORLD;
+    }
+    if(GFLAGS[GFLAG_TELEPORT_PLAYER])
+    {
+        GFLAGS[GFLAG_TELEPORT_PLAYER] = false;
+        TeleportPlayer(TeleportPos);
     }
     
 }

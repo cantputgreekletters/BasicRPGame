@@ -4,6 +4,8 @@
 #include <raylib.h>
 
 #define MAP_TILE_LENGTH 60
+#define TTI(text) TextToInteger(TextRemoveSpaces(text))
+
 
 int TILE_SIZE = 20;
 
@@ -11,6 +13,21 @@ Vector2 CameraPos = {
     .x = 0,
     .y = 0
 };
+
+Vector2 TeleportPos;
+
+//Gflags are needed in this file.
+typedef enum
+{
+    GFLAG_ENEMY_SPAWN,
+    GFLAG_TRIGGER_FIGHT,
+    GFLAG_END_FIGHT,
+    GFLAG_GAME_OVER,
+    GFLAG_TELEPORT_PLAYER,
+    GFLAG_LENGTH
+} GFLAG_NAMES;
+
+bool GFLAGS[GFLAG_LENGTH];
 
 typedef struct
 {
@@ -188,9 +205,9 @@ void LoadMap(char * file_path)
         TraceLog(LOG_FATAL, "Could not split header line: 0 of map file\n");
     }
 
-    biome_id = TextToInteger(header_line[0]);
-    enemy_pool_id = TextToInteger(header_line[1]);
-    map_id = TextToInteger(header_line[2]);
+    biome_id = TTI(header_line[0]);
+    enemy_pool_id = TTI(header_line[1]);
+    map_id = TTI(header_line[2]);
 
     header_line = TextSplit(lines[1], ',', &split_count);
     if(split_count > 2)
@@ -201,8 +218,12 @@ void LoadMap(char * file_path)
         TraceLog(LOG_FATAL, "Could not split header line: 1 of map file\n");
     }
 
-    spawn_pos.x = TextToInteger(header_line[0]);
-    spawn_pos.y = TextToInteger(header_line[0]);
+    spawn_pos.x = TTI(header_line[0]);
+    spawn_pos.y = TTI(header_line[1]);
+
+    TeleportPos.x = (float) spawn_pos.x * TILE_SIZE;
+    TeleportPos.y = (float) spawn_pos.y * TILE_SIZE;
+    GFLAGS[GFLAG_TELEPORT_PLAYER] = true;
     
     for (unsigned int row = 0; row < MAP_TILE_LENGTH; row++)
     {
@@ -218,7 +239,7 @@ void LoadMap(char * file_path)
         for (unsigned int col = 0; col < split_count; col++)
         {
             //It breaks if I dont remove spaces.   
-            GAME_MAP[row][col] = (int)TextToInteger(TextRemoveSpaces(map_data_line[col]));   
+            GAME_MAP[row][col] = TTI(map_data_line[col]);   
         }
         
     }
