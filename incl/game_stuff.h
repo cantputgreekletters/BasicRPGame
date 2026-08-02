@@ -56,6 +56,8 @@ Texture2D PLAYER_TEXTURE;
 Texture2D TILE_TEXTURE[TILE_DATA_LENGTH];
 
 TILE_DATA GAME_MAP[MAP_TILE_LENGTH][MAP_TILE_LENGTH];
+MapCoords spawn_pos;
+
 
 typedef enum {
     GS_OVERWORLD,
@@ -165,9 +167,65 @@ void MoveCamera(const Vector2 player_pos)
 
 void LoadMap(char * file_path)
 {
+    //TODO add loading map
     char * file_contents = LoadFileText(
         file_path
     );
+    unsigned int biome_id = 0u;
+    unsigned int enemy_pool_id = 0u;
+    unsigned int map_id = 0u;
+
+    int line_count;
+    char ** lines = LoadTextLines(file_contents, &line_count);
+    
+    int split_count;
+    char ** header_line = TextSplit(lines[0], ',', &split_count);
+    if(split_count > 3)
+    {
+        TraceLog(LOG_FATAL, "More values in header line: 0 of map file\n");
+    }else if(split_count < 3)
+    {
+        TraceLog(LOG_FATAL, "Could not split header line: 0 of map file\n");
+    }
+
+    biome_id = TextToInteger(header_line[0]);
+    enemy_pool_id = TextToInteger(header_line[1]);
+    map_id = TextToInteger(header_line[2]);
+
+    header_line = TextSplit(lines[1], ',', &split_count);
+    if(split_count > 2)
+    {
+        TraceLog(LOG_FATAL, "More values in header line: 1 of map file\n");
+    }else if(split_count < 2)
+    {
+        TraceLog(LOG_FATAL, "Could not split header line: 1 of map file\n");
+    }
+
+    spawn_pos.x = TextToInteger(header_line[0]);
+    spawn_pos.y = TextToInteger(header_line[0]);
+    
+    for (unsigned int row = 0; row < MAP_TILE_LENGTH; row++)
+    {
+        char ** map_data_line = TextSplit(lines[2 + row], ',', &split_count);
+        if(split_count > MAP_TILE_LENGTH)
+        {
+            TraceLog(LOG_FATAL, "More values in Map Data map file\n");
+        }else if(split_count < MAP_TILE_LENGTH)
+        {
+            TraceLog(LOG_FATAL, "Could not split Map Data of map file\n");
+        }
+        
+        for (unsigned int col = 0; col < split_count; col++)
+        {
+            //It breaks if I dont remove spaces.   
+            GAME_MAP[row][col] = (int)TextToInteger(TextRemoveSpaces(map_data_line[col]));   
+        }
+        
+    }
+    
+    //FIXME does not load correctly the line data
+    UnloadTextLines(lines, line_count);
+    UnloadFileText(file_contents);
 }
 
 #endif // __GAME_STUFF_H__

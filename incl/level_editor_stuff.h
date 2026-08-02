@@ -11,16 +11,17 @@ int SelectedBiomeID = 1;
 int EnemyPoolID = 1;
 int MapID = 1;
 
-/*
-Header -> Num1, Num2, Num3
-Num1 = BiomeId
-Num2 = EnemyPoolId
-Num3 = MapId
-Then its all Tile Ids seperated by commas
-*/
 
 Vector2 screen_pos;
 
+/*
+Header -> Num1, Num2, Num3 \n index_x, index_y
+Num1 = BiomeId
+Num2 = EnemyPoolId
+Num3 = MapId
+(index_x, index_y) = spawn position
+Then its all Tile Ids seperated by commas
+*/
 void SaveMap()
 {
     //TODO add save function
@@ -28,8 +29,8 @@ void SaveMap()
     char file_contents[16384] = { 0 };
     //Making Header
     const char * Header = TextFormat(
-        "%d\n%d\n%d\n", 
-        SelectedBiomeID, EnemyPoolID, MapID
+        "%d, %d, %d\n%d, %d\n", 
+        SelectedBiomeID, EnemyPoolID, MapID, spawn_pos.x, spawn_pos.y
     );
 
     int position = 0;

@@ -10,7 +10,8 @@ int main(int argc, char * argv[])
 
     InitWindow(800, 600, "RPG");
     LoadTextures();
-    INIT_GAME_MAP();
+    //INIT_GAME_MAP();
+    LoadMap("maps/map1.map");
     SetTargetFPS(60);
     while (!WindowShouldClose())
     {
